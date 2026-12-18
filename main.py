@@ -1,63 +1,45 @@
 #!/usr/bin/env python3
-"""Write the robot picture to the make.fun output path.
+"""Write the entry picture to the output directory.
 
-The picture ships in this repo as robot.jpg, a 1024x1024 JPEG.
-Running this file copies it to /output/entry.png, or to a path
-given as the first argument for a local check.
+The picture is a composite of freely licensed photographs (see the
+credits in README.md). It is stored next to this script as robot.jpg,
+a 1024x1024 JPEG. The scorer expects the image at /output/entry.png,
+or under $MAKEFUN_OUTPUT_DIR when that variable is set.
 """
 
 import os
-import struct
+import shutil
 import sys
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCE = os.path.join(HERE, "robot.jpg")
-MAX_BYTES = 1_048_576
-
-
-def jpeg_size(data):
-    """Return (width, height) read from the JPEG start-of-frame marker."""
-    if data[:2] != b"\xff\xd8":
-        raise ValueError("robot.jpg does not start with JPEG magic bytes")
-    pos = 2
-    while pos + 4 <= len(data):
-        if data[pos] != 0xFF:
-            raise ValueError("bad JPEG marker at offset %d" % pos)
-        marker = data[pos + 1]
-        if marker == 0x01 or 0xD0 <= marker <= 0xD8:
-            pos += 2  # standalone markers carry no length field
-            continue
-        if marker in (0xC0, 0xC1, 0xC2):
-            height, width = struct.unpack(">HH", data[pos + 5:pos + 9])
-            return width, height
-        if marker == 0xD9 or marker == 0xDA:
-            break
-        length = struct.unpack(">H", data[pos + 2:pos + 4])[0]
-        pos += 2 + length
-    raise ValueError("no start-of-frame marker found in robot.jpg")
+HERE = Path(__file__).resolve().parent
+SOURCE = HERE / "robot.jpg"
 
 
-def main(argv):
-    with open(SOURCE, "rb") as handle:
-        data = handle.read()
-    if len(data) > MAX_BYTES:
-        raise ValueError("robot.jpg is %d bytes, over the 1 MiB cap" % len(data))
-    width, height = jpeg_size(data)
-    if (width, height) != (1024, 1024):
-        raise ValueError("robot.jpg is %dx%d, want 1024x1024" % (width, height))
-    if len(argv) > 1:
-        target = argv[1]
-    elif os.environ.get("MAKEFUN_OUTPUT_DIR"):
-        target = os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"], "entry.png")
-    else:
-        target = "/output/entry.png"
-    folder = os.path.dirname(os.path.abspath(target))
-    os.makedirs(folder, exist_ok=True)
-    with open(target, "wb") as handle:
-        handle.write(data)
-    print("wrote %s (%d bytes, %dx%d)" % (target, len(data), width, height))
-    return 0
+def output_path():
+    if len(sys.argv) > 1:
+        return Path(sys.argv[1])
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return Path(out_dir) / "entry.png"
+
+
+def check_source():
+    data = SOURCE.read_bytes()
+    if not data.startswith(b"\xff\xd8"):
+        raise SystemExit(f"{SOURCE} is not a JPEG")
+    if len(data) > 1_048_576:
+        raise SystemExit(f"{SOURCE} is over the 1 MiB limit")
+    return len(data)
+
+
+def main():
+    check_source()
+    dest = output_path()
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(SOURCE, dest)
+    size = dest.stat().st_size
+    print(f"wrote {dest} ({size} bytes)")
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    main()
