@@ -6,12 +6,14 @@
 
 Bounty: https://make.fun/bounty/u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef
 
-A little robot baker stands on a wooden counter with its arms spread
-wide, showing off the sourdough loaf it just made. The loaf is bigger
-than the robot. One side rose into a tall flour-dusted dome and the
-other side gave up and sagged, and the robot is proud of it anyway.
-Its chest screen shows a photo of the same loaf, in case you missed
-the real one. There is flour on its head, its hands and the counter.
+A friendly robot is trying to bake. Its baker's cap sits askew, flour
+is dusted over its face and arms, and its chest screen shows the
+recipe it is following step by step: flour, eggs, bake at 180 degrees,
+timer running. In front of it sits a whole tray of golden rolls it
+just pulled together, steam still rising, with one roll at the front
+that caught a little too much heat. A bowl of chocolate batter waits
+on the counter for round two, and the bakery shelves behind it are
+full of bread it is clearly trying to live up to.
 
 ## Run it
 
@@ -22,30 +24,34 @@ python3 main.py
 That copies `robot.jpg` to `/output/entry.png`, or to
 `$MAKEFUN_OUTPUT_DIR/entry.png` when that variable is set. You can
 also pass a path as the first argument. The picture is a 1024x1024
-JPEG, about 290 KB. Standard library only.
+JPEG. Standard library only.
 
 ## Image credits
 
 The picture is a composite I built from freely licensed photographs
 on Wikimedia Commons:
 
-- Robot: "Luzi ZHB Luzern Pepper Robot.png" by Beat Mattmann and
-  Nadja Meyenhofe, CC0,
-  https://commons.wikimedia.org/wiki/File:Luzi_ZHB_Luzern_Pepper_Robot.png
-- Sourdough loaf: "Sourdough Bread Loaf.jpg" by Agelaia, CC BY 4.0,
-  https://commons.wikimedia.org/wiki/File:Sourdough_Bread_Loaf.jpg
-- Bakery background, blurred: "Interior of bakery in Kraków, 2023.jpg"
-  by Kgbo, CC BY-SA 4.0,
-  https://commons.wikimedia.org/wiki/File:Interior_of_bakery_in_Krak%C3%B3w,_2023.jpg
-- Wooden counter: "Weatherworn planks on top of wooden table.jpg" by
-  W.carter, CC0,
-  https://commons.wikimedia.org/wiki/File:Weatherworn_planks_on_top_of_wooden_table.jpg
+- Robot: "Pepper the Robot.jpg" by Softbank Robotics Europe,
+  CC BY-SA 4.0,
+  https://commons.wikimedia.org/wiki/File:Pepper_the_Robot.jpg
+- Baker's cap and tray of rolls: "USS John C. Stennis baker.jpg" by
+  Petty Officer 3rd Class Paul J. Perkins, U.S. Navy, public domain,
+  https://commons.wikimedia.org/wiki/File:USS_John_C._Stennis_baker.jpg
+- Bakery shelves, blurred: "Bread at a Massachusetts bakery.jpg" by
+  Kurt Kaiser, CC0,
+  https://commons.wikimedia.org/wiki/File:Bread_at_a_Massachusetts_bakery.jpg
+- Bowl of chocolate batter: "SpatulaAndbowl.JPG" by Zul32,
+  CC BY-SA 4.0,
+  https://commons.wikimedia.org/wiki/File:SpatulaAndbowl.JPG
+- Wooden counter: "Cookie dough with with rolling pin on counter
+  (49170444262).jpg" by Nenad Stojkovic from Srbija, CC BY 2.0,
+  https://commons.wikimedia.org/wiki/File:Cookie_dough_with_with_rolling_pin_on_counter_(49170444262).jpg
 
-What I changed: the robot was cut out from its teal background and
-its chest screen now shows the loaf photo. The loaf was cut out and
-warped so one side stands tall and the other sags down. The bakery
-photo was blurred and darkened behind them, the wood became the
-counter, and I added flour dust, a soft shadow, steam and a warm
-grade. The composite image is shared under CC BY-SA 4.0, matching
-the bakery photo's licence. The code in this repo is MIT (see
-LICENSE).
+What I changed: the robot was cut out from its white background and
+given the baker's cap, tilted. Its chest screen now shows a recipe
+card. The tray of rolls and the batter bowl were cut out and set on
+the wooden counter in front of it, the bakery photo was blurred
+behind them, and I added flour dust, steam, a wisp of smoke over the
+darkest roll, contact shadows and a warm grade. The composite image
+is shared under CC BY-SA 4.0, matching the robot and bowl photos'
+licence. The code in this repo is MIT (see LICENSE).
