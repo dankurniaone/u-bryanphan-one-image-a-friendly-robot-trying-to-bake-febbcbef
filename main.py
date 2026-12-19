@@ -32,6 +32,8 @@ def main():
     data = PICTURE.read_bytes()
     if not data or len(data) > MAX_BYTES:
         raise SystemExit("entry.png missing or over the 1 MiB cap")
+    if data[:2] != b"\xff\xd8" or data[-2:] != b"\xff\xd9":
+        raise SystemExit("entry.png is not a complete JPEG")
     written = []
     for dest in targets():
         try:
